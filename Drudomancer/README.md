@@ -2,6 +2,14 @@
 
 This folder contains the Drudomancer custom card expansion. The default builder targets MDPro4 and preserves the database, scripts, artwork, and decks.
 
+## Download
+
+Drudomancer package URL:
+
+```text
+https://github.com/nello0b/my-cards/raw/refs/heads/main/Drudomancer/Drudomancer.ypk
+```
+
 ## Install
 
 Download `Drudomancer.ypk`, import it as a custom MDPro4 expansion, or install this folder with DataEditorX Project Manager. Restart MDPro4, use `ocgcore`, clear custom/illegal pool filters, and search for a Drudomancer card.

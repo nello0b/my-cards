@@ -2,6 +2,14 @@
 
 This repository contains the OmegaCustom cards, Lua scripts, artwork, decks, and generated `.ypk` expansions.
 
+## Download
+
+OmegaCustom package URL:
+
+```text
+https://github.com/nello0b/my-cards/raw/refs/heads/main/OmegaCustom.ypk
+```
+
 ## MDPro4 installation
 
 Download `OmegaCustom.ypk` and import it through MDPro4's custom expansion workflow, or use DataEditorX Project Manager with this repository as the Custom Project Directory. The project manager installs the database under `Expansions/`, scripts under `Expansions/script/`, artwork under `Picture/Art2/`, and decks under `Deck/`.
