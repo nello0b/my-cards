@@ -1,0 +1,512 @@
+#Effect Creator setting file
+#Use '#' at the start of a line to write a single-line comment.
+!EFFECT_CODES
+EFFECT_IMMUNE_EFFECT					Target card is unaffected by effects
+EFFECT_DISABLE							Negates the target card's effects
+EFFECT_DISABLE_EFFECT					Negates the target effect
+EFFECT_DISABLE_CHAIN					Negates an effect while it is resolving in a Chain
+EFFECT_CANNOT_DISABLE					The target effect cannot be negated
+EFFECT_CANNOT_INACTIVATE				The target card's activation cannot be negated
+EFFECT_CANNOT_DISEFFECT					The target card's effect cannot be negated
+EFFECT_SET_CONTROL						Sets control of the target card
+EFFECT_CANNOT_CHANGE_CONTROL			Control of the target card cannot change
+EFFECT_CANNOT_ACTIVATE					The target card cannot activate effects
+EFFECT_CANNOT_TRIGGER					The target card cannot trigger effects
+EFFECT_DISABLE_TRAPMONSTER				Negates the target card while it is a Trap Monster
+EFFECT_CANNOT_CHANGE_POSITION			The target card cannot change battle position
+EFFECT_TRAP_ACT_IN_HAND					The target player can activate Traps from the hand
+EFFECT_TRAP_ACT_IN_SET_TURN				The target player can activate Traps during the turn they were Set
+EFFECT_REMAIN_FIELD						The target card remains on the field after activation
+EFFECT_MONSTER_SSET						The target card can be Set from hand to the Spell & Trap Zone as a Spell/Trap
+EFFECT_CANNOT_SUMMON					The target player cannot Normal Summon monsters. Use a separate effect to prevent Sets.
+EFFECT_CANNOT_FLIP_SUMMON				The target player cannot Flip Summon monsters
+EFFECT_CANNOT_SPECIAL_SUMMON			The target player cannot Special Summon monsters
+EFFECT_LIMIT_SPECIAL_SUMMON_POSITION	The target player cannot Special Summon monsters in specified battle positions
+EFFECT_CANNOT_MSET						The target player cannot Set monsters. Use EFFECT_CANNOT_TURN_SET for turn-to-face-down restrictions.
+EFFECT_CANNOT_SSET						The target player cannot Set Spell/Trap cards. Use EFFECT_CANNOT_TURN_SET for turn-to-face-down restrictions.
+EFFECT_CANNOT_DRAW						The target player cannot draw cards
+EFFECT_CANNOT_DISABLE_SUMMON			The target card's Normal Summon cannot be negated
+EFFECT_CANNOT_DISABLE_SPSUMMON			The target card's Special Summon cannot be negated
+EFFECT_SET_SUMMON_COUNT_LIMIT			Sets the maximum number of Normal Summons the target player can perform
+EFFECT_EXTRA_SUMMON_COUNT				Adds extra Normal Summons for the target player. Combine with EFFECT_EXTRA_SET_COUNT for full Normal Summon/Set support.
+EFFECT_SPSUMMON_CONDITION				The target card can only be Special Summoned by its condition. Use EFFECT_SPSUMMON_PROC for the proper summon procedure.
+EFFECT_REVIVE_LIMIT						The target card has a revival restriction. Usually call c:EnableReviveLimit() instead.
+EFFECT_SUMMON_PROC						Optional Normal Summon procedure for the target card
+EFFECT_LIMIT_SUMMON_PROC				Mandatory Normal Summon procedure for the target card
+EFFECT_SPSUMMON_PROC_G					Mandatory Pendulum Summon procedure for the target card
+EFFECT_SET_PROC							Optional Normal Set procedure for the target card
+EFFECT_LIMIT_SET_PROC					Mandatory Normal Set procedure for the target card
+EFFECT_SPSUMMON_PROC					Special Summon procedure for the target card
+EFFECT_EXTRA_SET_COUNT					Adds extra Normal Sets for the target player. Combine with EFFECT_EXTRA_SUMMON_COUNT for full Normal Summon/Set support.
+EFFECT_CANNOT_DISABLE_FLIP_SUMMON		The target card's Flip Summon cannot be negated
+EFFECT_INDESTRUCTABLE					The target card cannot be destroyed
+EFFECT_INDESTRUCTABLE_EFFECT			The target card cannot be destroyed by card effects
+EFFECT_INDESTRUCTABLE_BATTLE			The target card cannot be destroyed by battle
+EFFECT_UNRELEASABLE_SUM					The target card cannot be Tributed for a Tribute Summon
+EFFECT_UNRELEASABLE_NONSUM				The target card cannot be Tributed except for a Tribute Summon
+EFFECT_DESTROY_SUBSTITUTE				Provides a mandatory substitute action when the target card would be destroyed
+EFFECT_CANNOT_RELEASE					The target card cannot be Tributed
+EFFECT_INDESTRUCTABLE_COUNT				The target card cannot be destroyed up to a specified number of times per turn
+EFFECT_UNRELEASABLE_EFFECT				The target card cannot be Tributed by card effects
+EFFECT_DESTROY_REPLACE					Provides an optional substitute action when the target card would be destroyed
+EFFECT_RELEASE_REPLACE					Provides an optional substitute action when the target card would be Tributed
+EFFECT_SEND_REPLACE						Allows the target card to be sent to an alternate location instead of the original destination
+EFFECT_CANNOT_DISCARD_HAND				The target player cannot discard cards from the hand
+EFFECT_CANNOT_DISCARD_DECK				The target player cannot send cards from the Deck to the Graveyard
+EFFECT_CANNOT_USE_AS_COST				The target card cannot be used as cost
+EFFECT_CANNOT_PLACE_COUNTER				The target player cannot place counters on cards on the field
+EFFECT_CANNOT_TO_GRAVE_AS_COST			The target player cannot send cards to the Graveyard as activation cost
+EFFECT_LEAVE_FIELD_REDIRECT				Redirects the target card when it would leave the field
+EFFECT_TO_HAND_REDIRECT					Redirects the target card when it would return to the hand
+EFFECT_TO_DECK_REDIRECT					Redirects the target card when it would return to the Deck
+EFFECT_TO_GRAVE_REDIRECT				Redirects the target card when it would be sent to the Graveyard
+EFFECT_TO_GRAVE_REDIRECT_CB				Allows a destroyed Monster Zone card to be placed face-up in its owner's Spell & Trap Zone as a Continuous Spell instead of going to the Graveyard
+EFFECT_REMOVE_REDIRECT					Redirects the target card when it would be banished
+EFFECT_BATTLE_DESTROY_REDIRECT			Redirects a monster destroyed by battle with the target card instead of sending it to the Graveyard
+EFFECT_CANNOT_TO_HAND					The target player cannot add cards to the hand
+EFFECT_CANNOT_TO_DECK					The target player cannot return cards to the Deck
+EFFECT_CANNOT_REMOVE					The target player cannot banish cards
+EFFECT_CANNOT_TO_GRAVE					The target player cannot send cards to the Graveyard
+EFFECT_CANNOT_TURN_SET					The target player cannot turn cards face-down. Commonly used with effects that prevent Setting.
+EFFECT_CANNOT_BE_BATTLE_TARGET			The target card cannot be selected as an attack target
+EFFECT_CANNOT_BE_EFFECT_TARGET			The target card cannot be targeted by card effects
+EFFECT_IGNORE_BATTLE_TARGET				The target card is ignored as an attack target; if it is the only valid monster, attacks can become direct attacks.
+EFFECT_CANNOT_SELECT_BATTLE_TARGET		The target player cannot select attack targets
+EFFECT_CANNOT_SELECT_EFFECT_TARGET		The target player cannot select effect targets
+EFFECT_CANNOT_DIRECT_ATTACK				The target card cannot attack directly
+EFFECT_DIRECT_ATTACK					The target card can attack directly
+EFFECT_DUAL_STATUS						The target card is treated as being Gemini Summoned
+EFFECT_EQUIP_LIMIT						The target card can only be equipped by the specified condition. Equip Cards that attach monsters should usually add this too.
+EFFECT_DUAL_SUMMONABLE					The target card can be Normal Summoned again as a Gemini monster
+EFFECT_REVERSE_DAMAGE					Damage the target player would take becomes LP recovery instead
+EFFECT_REVERSE_RECOVER					LP recovery for the target player becomes damage instead
+EFFECT_DIVINE_LIGHT						Applies Divine Light-style damage handling to the target player
+EFFECT_CHANGE_DAMAGE					Damage the target player would take becomes a new value
+EFFECT_REPLACE_DAMAGE					Replaces damage with a custom action or value
+EFFECT_REFLECT_DAMAGE					Damage the target player would take is taken by the opponent instead
+EFFECT_CANNOT_ATTACK					The target card cannot attack
+EFFECT_CANNOT_ATTACK_ANNOUNCE			The target card cannot declare an attack
+EFFECT_ATTACK_DISABLED					Marks the attack as disabled after a successful attack-negation effect
+EFFECT_CANNOT_CHANGE_POS_E				The target card's battle position cannot be changed by card effects
+EFFECT_ACTIVATE_COST					The target player must pay the specified cost to activate cards
+EFFECT_SUMMON_COST						The target player must pay the specified cost to Summon cards
+EFFECT_SPSUMMON_COST					The target player must pay the specified cost to Special Summon cards
+EFFECT_FLIPSUMMON_COST					The target player must pay the specified cost to Flip Summon cards
+EFFECT_MSET_COST						The target player must pay the specified cost to Set monsters
+EFFECT_SSET_COST						The target player must pay the specified cost to Set Spell/Trap cards
+EFFECT_ATTACK_COST						The target card must pay the specified cost to attack
+EFFECT_UPDATE_ATTACK					Increases or decreases the target card's ATK; positive values increase, negative values decrease.
+EFFECT_SET_ATTACK						Sets the target card's ATK with low priority; later higher-priority changes can overwrite it.
+EFFECT_SET_ATTACK_FINAL					Sets the target card's ATK with high priority; commonly used for "until the end of the turn" values.
+EFFECT_SET_BASE_ATTACK					Sets the target card's original ATK
+EFFECT_SET_BASE_ATTACK_FINAL			Temporarily changes the target card's original ATK with high priority
+EFFECT_UPDATE_DEFENSE					Increases or decreases the target card's DEF; positive values increase, negative values decrease.
+EFFECT_SET_DEFENSE						Sets the target card's DEF with low priority; later higher-priority changes can overwrite it.
+EFFECT_SET_DEFENSE_FINAL				Sets the target card's DEF with high priority; commonly used for "until the end of the turn" values.
+EFFECT_SET_BASE_DEFENSE					Sets the target card's original DEF
+EFFECT_SET_BASE_DEFENSE_FINAL			Temporarily changes the target card's original DEF with high priority
+EFFECT_REVERSE_UPDATE					Reverses ATK/DEF increases and decreases for the target player
+EFFECT_SWAP_AD							Swaps the target card's ATK and DEF
+EFFECT_SWAP_BASE_AD						Swaps the target card's original ATK and DEF
+EFFECT_ADD_CODE							The target card is also treated as the specified card name by rule
+EFFECT_CHANGE_CODE						The target card's name becomes the specified card name
+EFFECT_ADD_TYPE							The target card also has the specified card type. Useful for granting monster types to summoned non-Effect monsters or Special Summoned Spell/Trap cards.
+EFFECT_REMOVE_TYPE						The target card is no longer treated as the specified card type
+EFFECT_CHANGE_TYPE						The target card becomes the specified card type and may move immediately; used by effects that place cards as Continuous Spells/Traps.
+EFFECT_ADD_CARD_TYPE				Adds TYPE_* bits to the card type read by Card.GetCardType/Card.IsCardType. Example: e:SetValue(TYPE_NORMAL). This is the card-type layer, before current-type effects such as EFFECT_ADD_TYPE.
+EFFECT_REMOVE_CARD_TYPE			Removes the TYPE_* bits supplied by e:SetValue from the card type read by Card.GetCardType/Card.IsCardType; other card-type bits remain.
+EFFECT_CHANGE_CARD_TYPE			Replaces the card-type bitmask read by Card.GetCardType/Card.IsCardType with e:SetValue. Supply the complete intended TYPE_* mask; current-type effects are applied afterward by Card.GetType.
+EFFECT_ADD_RACE							The target card is also treated as the specified race
+EFFECT_REMOVE_RACE						The target card is no longer treated as the specified race
+EFFECT_CHANGE_RACE						The target card is treated as the specified race
+EFFECT_ADD_ATTRIBUTE					The target card is also treated as the specified attribute
+EFFECT_REMOVE_ATTRIBUTE					The target card is no longer treated as the specified attribute
+EFFECT_CHANGE_ATTRIBUTE					The target card is treated as the specified attribute
+EFFECT_CHANGE_GRAVE_ATTRIBUTE			Changes the Attribute of matching cards in the Graveyard
+EFFECT_CHANGE_GRAVE_RACE				Changes the Race of matching cards in the Graveyard
+EFFECT_PRE_MONSTER						Allows temporary monster values added with Card.AddMonsterAttribute() to be read
+EFFECT_UPDATE_LEVEL						Increases or decreases the target card's Level; positive values increase, negative values decrease.
+EFFECT_CHANGE_LEVEL						Sets the target card's Level with low priority; later higher-priority changes can overwrite it.
+#EFFECT_CHANGE_LEVEL_FINAL				Legacy name; use EFFECT_CHANGE_LEVEL in current MDPro3 scripts.
+EFFECT_UPDATE_RANK						Increases or decreases the target card's Rank
+EFFECT_CHANGE_RANK						Sets the target card's Rank with low priority; later higher-priority changes can overwrite it.
+EFFECT_CHANGE_RANK_FINAL				Sets the target card's Rank with high priority
+EFFECT_UPDATE_LSCALE					Increases or decreases the target card's left Pendulum Scale. Usually set the right scale too.
+EFFECT_CHANGE_LSCALE					Sets the target card's left Pendulum Scale. Usually set the right scale too.
+EFFECT_UPDATE_RSCALE					Increases or decreases the target card's right Pendulum Scale. Usually set the left scale too.
+EFFECT_CHANGE_RSCALE					Sets the target card's right Pendulum Scale. Usually set the left scale too.
+EFFECT_SET_POSITION						Changes the target card to the specified battle position
+EFFECT_SELF_DESTROY						Destroy the target card when a condition is met. Used for non-chain destruction.
+EFFECT_SELF_TOGRAVE						Send the target card to the Graveyard when a condition is met. Used for non-chain sending.
+EFFECT_DOUBLE_TRIBUTE					The target card counts as 2 Tributes
+EFFECT_TRIPLE_TRIBUTE					The target card counts as 3 Tributes
+EFFECT_DECREASE_TRIBUTE					Reduces the number of Tributes required when the target player Summons matching monsters
+EFFECT_DECREASE_TRIBUTE_SET				Reduces the number of Tributes required when the target player Sets matching monsters
+EFFECT_TRIBUTE_LIMIT					Tributes for the target card's Tribute Summon must satisfy the specified condition
+EFFECT_ADD_EXTRA_TRIBUTE				The target player can Tribute specified cards instead of monsters for a Tribute Summon
+EFFECT_EXTRA_RELEASE					The target player must Tribute specified cards instead of their own monsters when Tributing monsters
+EFFECT_EXTRA_RELEASE_SUM				The target player can Tribute specified cards instead of their own monsters when Tributing for a Summon
+EFFECT_EXTRA_RELEASE_NONSUM				The target player can Tribute specified cards instead of other cards when paying a Tribute cost for an effect
+EFFECT_PUBLIC							The target card is revealed/public
+EFFECT_REVEAL_ONFIELD						Affected face-down cards on the field can be inspected by the effect controller
+EFFECT_COUNTER_PERMIT					Marks the target card as able to hold the specified counter type
+EFFECT_COUNTER_LIMIT					Sets the maximum number of a specified counter type the target card can hold
+EFFECT_RCOUNTER_REPLACE					Provides a substitute action when the target player would remove counters
+EFFECT_LPCOST_CHANGE					Changes the LP cost paid by the target player to a new value
+EFFECT_LPCOST_REPLACE					Provides a substitute action when the target player would pay LP
+EFFECT_SKIP_DP							The target player skips the Draw Phase
+EFFECT_SKIP_SP							The target player skips the Standby Phase
+EFFECT_SKIP_M1							The target player skips Main Phase 1
+EFFECT_SKIP_BP							The target player skips the Battle Phase
+EFFECT_SKIP_M2							The target player skips Main Phase 2
+EFFECT_CANNOT_BP						The target player cannot enter the Battle Phase
+EFFECT_CANNOT_M2						The target player cannot enter Main Phase 2
+EFFECT_CANNOT_EP						The target player cannot enter the End Phase
+EFFECT_SKIP_TURN						The target player skips their entire turn
+EFFECT_DEFENSE_ATTACK					The target card can attack while in face-up Defense Position
+EFFECT_MUST_ATTACK						The target player must choose the specified card as an attack target; this does not block direct attacks.
+EFFECT_ONLY_BE_ATTACKED					From the target card controller's perspective, the opponent can only attack the target card; this blocks direct attacks.
+EFFECT_FIRST_ATTACK						The target card must attack first or continue attacking
+EFFECT_ATTACK_ALL						The target card can attack each opponent's monster once
+EFFECT_EXTRA_ATTACK						The target card gains additional attacks during the same Battle Phase; the value is the extra count, not the final total.
+EFFECT_NO_BATTLE_DAMAGE					Battle damage from battles involving the target card becomes 0 for both players
+EFFECT_AVOID_BATTLE_DAMAGE				Battle damage to the target card's controller from its battles becomes 0
+EFFECT_REFLECT_BATTLE_DAMAGE			Battle damage from battles involving the target card is taken by the opponent instead
+EFFECT_BOTH_BATTLE_DAMAGE				Both players take battle damage from battles involving the target card
+EFFECT_ALSO_BATTLE_DAMAGE				The opponent also takes battle damage you take from battles involving the target card
+EFFECT_PIERCE							The target card inflicts piercing battle damage when attacking a Defense Position monster
+EFFECT_BATTLE_DAMAGE_TO_EFFECT			Battle damage dealt by the target card to the opponent is treated as effect damage
+EFFECT_CHANGE_BATTLE_DAMAGE				Battle damage involving the target card becomes a new value
+EFFECT_CHANGE_INVOLVING_BATTLE_DAMAGE	Changes battle damage caused by the target card
+EFFECT_TOSS_COIN_REPLACE				Replaces a coin toss with another toss/action
+EFFECT_TOSS_DICE_REPLACE				Replaces a die roll with another roll/action
+EFFECT_FUSION_MATERIAL					Standard Fusion Material condition for the target card. Prefer aux helpers in most scripts.
+EFFECT_CHAIN_MATERIAL					When the target player Fusion Summons, allows Fusion Materials listed on the Fusion Monster to be chosen from hand, Deck, field, or Graveyard and banished as material
+#EFFECT_SYNCHRO_MATERIAL					Legacy name; use EFFECT_SYNCHRO_MATERIAL_CUSTOM or Synchro procedure helpers in current MDPro3 scripts.
+EFFECT_XYZ_MATERIAL						Standard Xyz Material condition for the target card
+EFFECT_FUSION_SUBSTITUTE				The target card can substitute for 1 specifically named Fusion Material
+EFFECT_CANNOT_BE_FUSION_MATERIAL		The target card cannot be used as Fusion Material
+EFFECT_CANNOT_BE_SYNCHRO_MATERIAL		The target card cannot be used as Synchro Material
+EFFECT_SYNCHRO_MATERIAL_CUSTOM			When the target card is used as Synchro Material, specified monsters that normally would not be legal can also be used
+EFFECT_SYNCHRO_MATERIAL_REQUIRE			The affected player's SynMix material group must include a monster matching the effect's value filter. Use aux.RegisterSynchroMaterialRequire to install the restriction and its fallback for other Synchro procedures.
+EFFECT_CANNOT_BE_XYZ_MATERIAL			The target card cannot be used as Xyz Material
+EFFECT_CANNOT_BE_LINK_MATERIAL			The target card cannot be used as Link Material
+EFFECT_SYNCHRO_LEVEL					The target card can be treated as another Level when used as Synchro Material
+EFFECT_SYNCHRO_LEVEL_EX					Allows monsters without Levels to be used as Synchro Material
+EFFECT_RITUAL_LEVEL						The target card can be treated as another Level when used as Ritual Material
+EFFECT_RITUAL_LEVEL_EX					Allows monsters without Levels to be used as Ritual Material
+EFFECT_XYZ_LEVEL						The target card can be treated as another Level when used as Xyz Material
+EFFECT_EXTRA_RITUAL_MATERIAL			The target card can be used as one monster for the required Level of a Ritual Summon, then performs an action
+EFFECT_OVERLAY_RITUAL_MATERIAL			Allows Xyz Materials to be used for a Ritual Summon
+EFFECT_NONTUNER							The target card can be treated as a non-Tuner
+EFFECT_TUNER							The target card can be treated as a Tuner for a Synchro Summon
+EFFECT_EXTRA_SYNCHRO_MATERIAL			The target card can be used as Synchro Material from the hand or opponent's field
+EFFECT_OVERLAY_REMOVE_REPLACE			The target player can perform an action instead of detaching Xyz Material
+EFFECT_SCRAP_CHIMERA					When the target card is used as Synchro Material, all other Synchro Materials must satisfy the specified condition
+EFFECT_TUNE_MAGICIAN_X					When the target card is used as Xyz Material, all other Xyz Materials must satisfy the specified condition
+EFFECT_TUNE_MAGICIAN_F					When the target card is used as Fusion Material, all other Fusion Materials must satisfy the specified condition
+EFFECT_XYZ_MIN_COUNT					The target card can only be used for an Xyz Summon with at least the specified number of materials
+EFFECT_DOUBLE_XMATERIAL					The target card counts as 2 materials for Xyz Summons that require 3 or more materials
+EFFECT_MATERIAL_CHECK					Performs a material check when the target card enters the field. Used for effects that care about material or Tribute conditions.
+EFFECT_DISABLE_FIELD					Makes up to a specified number of the target player's Monster Zones unusable
+EFFECT_USE_EXTRA_MZONE					While the target card is face-up on the field, specified Monster Zones become unusable; effectively used when a card occupies multiple zones.
+EFFECT_USE_EXTRA_SZONE					While the target card is face-up on the field, specified Spell & Trap Zones become unusable; effectively used when a card occupies multiple zones.
+EFFECT_MAX_MZONE						The target player can control at most 3 monsters
+EFFECT_MAX_SZONE						The target player can control at most 3 Spell/Trap cards
+EFFECT_KAISER_COLOSSEUM				Applies Kaiser Colosseum-style monster count restrictions
+EFFECT_MUST_USE_MZONE					The target player must use specified Monster Zones. Often used in reverse for linked Extra Monster Zone restrictions.
+EFFECT_OPPO_SELECT_SPSUMMON_ZONE		The affected player's opponent chooses the destination from the legal Monster Zones for a Special Summon. An optional target callback limits which Summons qualify.
+EFFECT_HAND_LIMIT						Changes the target player's hand size limit
+EFFECT_DRAW_COUNT						Changes the number of cards the target player draws for the normal Draw Phase draw
+EFFECT_SPIRIT_DONOT_RETURN				Spirit monsters controlled by the target player do not activate their End Phase return-to-hand effects
+EFFECT_SPIRIT_MAYNOT_RETURN				Spirit monsters controlled by the target player may choose not to activate their End Phase return-to-hand effects
+EFFECT_CHANGE_ENVIRONMENT				The target player's field is treated as the specified Field Spell
+EFFECT_NECRO_VALLEY						The target player is affected by Necrovalley
+EFFECT_FORBIDDEN						The target card is affected by Prohibition
+EFFECT_NECRO_VALLEY_IM					This effect on the target card is not negated by Necrovalley
+EFFECT_REVERSE_DECK						The target player duels with their Deck order reversed
+EFFECT_REMOVE_BRAINWASHING				All monsters controlled by the target player return to their owners' control
+EFFECT_BP_TWICE							The target player can conduct 2 Battle Phases
+EFFECT_UNIQUE_CHECK						Only 1 face-up copy of the target card can exist on your field. Prefer Card.SetUniqueOnField().
+EFFECT_MATCH_KILL						If the target card's direct attack reduces the opponent's LP to 0, its controller wins the Match
+EFFECT_SYNCHRO_CHECK					When the target card is used as Synchro Material, other Synchro Materials are treated as satisfying the specified condition
+EFFECT_QP_ACT_IN_NTPHAND				The target player can activate 1 Quick-Play Spell from hand during the opponent's turn
+EFFECT_MUST_BE_SMATERIAL				The target card's controller cannot Special Summon except by Synchro Summoning using the target card as material
+EFFECT_MUST_BE_FMATERIAL				The target card's controller cannot Special Summon except by Fusion Summoning using the target card as material
+EFFECT_MUST_BE_XMATERIAL				The target card's controller cannot Special Summon except by Xyz Summoning using the target card as material
+EFFECT_MUST_BE_LMATERIAL				The target card's controller cannot Special Summon except by Link Summoning using the target card as material
+EFFECT_SPSUMMON_COUNT_LIMIT				The target card can only be Special Summoned a specified number of times per turn
+EFFECT_LEFT_SPSUMMON_COUNT				The target player can Special Summon monsters only a specified total number of times per turn
+EFFECT_ADD_SETCODE						The target card is also treated as belonging to the specified archetype
+EFFECT_NO_EFFECT_DAMAGE					Effect damage the target player would take becomes 0
+#EFFECT_UNSUMMONABLE_CARD				N/A
+#EFFECT_DISABLE_CHAIN_FIELD				N/A
+EFFECT_DISCARD_COST_CHANGE				The target player no longer needs to discard for the specified cost reason
+EFFECT_HAND_SYNCHRO						When the target card is used as Synchro Material, the other Synchro Material must be 1 monster in the hand
+EFFECT_ADD_FUSION_CODE					When the target card is used as Fusion Material, it can be treated as the specified card name
+EFFECT_ADD_FUSION_SETCODE				When the target card is used as Fusion Material, it can be treated as the specified archetype
+#EFFECT_RISE_TO_FULL_HEIGHT				N/A
+EFFECT_ONLY_ATTACK_MONSTER				The target player's opponent can only attack the specified monster
+EFFECT_MUST_ATTACK_MONSTER				If a monster controlled by the target card controller's opponent can attack, it must attack the target card
+EFFECT_PATRICIAN_OF_DARKNESS			While the target card is face-up, its controller chooses the attack targets for opponent's monsters
+EFFECT_EXTRA_ATTACK_MONSTER				The target card can make additional attacks on opponent's monsters; the value is the extra count, not the final total.
+EFFECT_UNION_STATUS						The target card is in Union state. Prefer aux.SetUnionState(c).
+EFFECT_OLDUNION_STATUS					The target card has old shared Union behavior. Prefer aux.SetUnionState(c).
+EFFECT_UNION_LIMIT						Limits which monster this Union or equip-style effect can equip to
+EFFECT_ADD_FUSION_ATTRIBUTE				When the target card is used as Fusion Material, it can be treated as the specified Attribute
+EFFECT_REMOVE_FUSION_ATTRIBUTE			When the target card is used as Fusion Material, it cannot be treated as the specified Attribute
+EFFECT_CHANGE_FUSION_ATTRIBUTE			When the target card is used as Fusion Material, it must be treated as the specified Attribute
+EFFECT_EXTRA_FUSION_MATERIAL			The target card can be used as Fusion Material for a specific Fusion Monster
+EFFECT_TUNER_MATERIAL_LIMIT				When the target card is used as Synchro Material, all other Synchro Materials must satisfy the specified condition
+EFFECT_ADD_LINK_CODE					When the target card is used as Link Material, it can be treated as the specified card name
+EFFECT_ADD_LINK_SETCODE					When the target card is used as Link Material, it can be treated as the specified archetype
+EFFECT_ADD_LINK_ATTRIBUTE				When the target card is used as Link Material, it can be treated as the specified Attribute
+EFFECT_ADD_LINK_RACE					When the target card is used as Link Material, it can be treated as the specified Race
+EFFECT_EXTRA_LINK_MATERIAL				When the target card is used as Link Material, all other Link Materials must satisfy the specified condition
+EFFECT_QP_ACT_IN_SET_TURN				Quick-Play Spells controlled by the target player can be activated during the turn they were Set
+EFFECT_EXTRA_PENDULUM_SUMMON			The target player can perform 1 additional Pendulum Summon outside the normal Pendulum Summon
+EFFECT_MATERIAL_LIMIT					All Summon Materials for the target card must satisfy the specified condition
+EFFECT_SET_BATTLE_ATTACK				The target card uses the set ATK for battle damage calculation
+EFFECT_SET_BATTLE_DEFENSE				The target card uses the set DEF for battle damage calculation
+!EVENT_CODES
+#For these "when" events, add EFFECT_FLAG_DELAY manually when the effect should be a delayed trigger.
+EVENT_FLIP						When a card is flipped
+EVENT_FREE_CHAIN				Any timing
+EVENT_REMOVE					When a card is banished
+EVENT_TO_HAND					When a card is added to the hand, including by drawing
+EVENT_TO_DECK					When a card returns to the Deck
+EVENT_TO_GRAVE					When a card is sent to the Graveyard; returning from banishment to the Graveyard does not count
+EVENT_CHANGE_POS				When a card's battle position changes
+EVENT_RELEASE					When a card is Tributed
+EVENT_DISCARD					When a player discards from the hand
+EVENT_LEAVE_FIELD				When a card leaves the field
+EVENT_LEAVE_FIELD_P				Just before a card leaves the field
+EVENT_CHAIN_SOLVING				When effect resolution starts; often used by negation effects
+#EVENT_CHAIN_ACTIVATING			While a chain is preparing to activate
+EVENT_CHAIN_SOLVED				When effect resolution finishes; often used for "each time a player activates a Spell Card"
+EVENT_CHAIN_NEGATED				When effect activation is negated
+EVENT_CHAIN_DISABLED			When an effect is negated
+EVENT_CHAIN_END					When a Chain ends; used for "if chained" and similar counter trap checks
+EVENT_CHAINING					When an effect is activated; used by many Counter Traps
+EVENT_BECOME_TARGET				When a card becomes the target of an effect
+EVENT_DESTROY					Just before a card is destroyed
+EVENT_DESTROYED					When a card is destroyed
+EVENT_MOVE						When a card moves
+EVENT_ADJUST					When field state or phase state changes after adjustment; avoid Duel.Readjust() loops here
+EVENT_SUMMON_SUCCESS			When a Normal Summon succeeds
+EVENT_FLIP_SUMMON_SUCCESS		When a Flip Summon succeeds
+EVENT_SPSUMMON_SUCCESS			When a Special Summon succeeds
+EVENT_SUMMON					During a Normal Summon, before the monster is on the field
+EVENT_FLIP_SUMMON				During a Flip Summon
+EVENT_SPSUMMON					During a Special Summon
+EVENT_MSET						When a monster is Set
+EVENT_SSET						When a Spell/Trap Card is Set
+EVENT_BE_MATERIAL				When used as material for a Summon method
+EVENT_BE_PRE_MATERIAL			Just before being used as material for a Summon method
+EVENT_DRAW						When drawing cards
+EVENT_DAMAGE					When damage is taken
+EVENT_RECOVER					When LP is recovered
+EVENT_PREDRAW					Before the normal draw in the Draw Phase
+EVENT_SUMMON_NEGATED			When a Summon is negated
+EVENT_FLIP_SUMMON_NEGATED		When a Flip Summon is negated
+EVENT_SPSUMMON_NEGATED			When a Special Summon is negated
+EVENT_CONTROL_CHANGED			When control changes
+EVENT_EQUIP						When an Equip Card is equipped
+EVENT_ATTACK_ANNOUNCE			When an attack is declared
+EVENT_BE_BATTLE_TARGET			When selected as an attack target
+EVENT_BATTLE_START				When the Damage Step starts, before flipping
+EVENT_BATTLE_CONFIRM			Before damage calculation, after flipping
+EVENT_PRE_DAMAGE_CALCULATE		During damage calculation
+#EVENT_DAMAGE_CALCULATING		N/A
+EVENT_PRE_BATTLE_DAMAGE			Just before battle damage is produced; only EFFECT_TYPE_CONTINUOUS can use this
+#EVENT_BATTLE_END				N/A
+EVENT_BATTLED					After damage calculation
+EVENT_BATTLE_DESTROYING			When a monster destroys an opponent's monster by battle and sends it to the Graveyard
+EVENT_BATTLE_DESTROYED			When destroyed by battle and sent to the Graveyard
+EVENT_DAMAGE_STEP_END			When the Damage Step ends
+EVENT_ATTACK_DISABLED			When an attack is negated
+EVENT_BATTLE_DAMAGE				When battle damage is inflicted
+EVENT_TOSS_DICE					When rolling dice
+EVENT_TOSS_COIN					When tossing coins
+EVENT_TOSS_COIN_NEGATE			When applying an effect that re-tosses a coin
+EVENT_TOSS_DICE_NEGATE			When applying an effect that re-rolls dice
+EVENT_LEVEL_UP					When a Level increases
+EVENT_PAY_LPCOST				When paying LP
+EVENT_DETACH_MATERIAL			When detaching Xyz Material
+EVENT_RETURN_TO_GRAVE			When returning to the Graveyard
+EVENT_TURN_END					When the turn ends
+EVENT_PHASE						When a phase ends
+EVENT_PHASE_START				When a phase starts
+EVENT_ADD_COUNTER				When adding counters
+EVENT_REMOVE_COUNTER			When removing counters; Card.RemoveCounter() must manually trigger this event
+EVENT_CUSTOM					Custom event
+!EFFECT_PROPERTY
+EFFECT_FLAG_CARD_TARGET				This effect targets cards
+EFFECT_FLAG_IGNORE_RANGE			This effect can affect cards in any location
+EFFECT_FLAG_ABSOLUTE_TARGET			This effect's target range does not change when control changes
+EFFECT_FLAG_IGNORE_IMMUNE			This effect ignores effect immunity
+EFFECT_FLAG_SET_AVAILABLE			This effect affects face-down cards on the field, or can activate while face-down
+EFFECT_FLAG_CANNOT_INACTIVATE		This card's activation cannot be negated
+EFFECT_FLAG_CAN_FORBIDDEN			Allows an effect marked cannot be disabled to still be stopped by Prohibition-style effects
+EFFECT_FLAG_CANNOT_DISABLE			This effect cannot be negated
+EFFECT_FLAG_PLAYER_TARGET			This effect targets players
+EFFECT_FLAG_BOTH_SIDE				Both players can use this effect
+#EFFECT_FLAG_COPY_INHERIT			Legacy internal name; not exposed by current Lua constants.
+EFFECT_FLAG_DAMAGE_STEP				This effect can activate during the Damage Step
+EFFECT_FLAG_DAMAGE_CAL				This effect can activate during damage calculation
+EFFECT_FLAG_DELAY					This is an "if" trigger effect rather than a "when" trigger effect
+EFFECT_FLAG_SINGLE_RANGE			This effect only applies to the card that holds it
+EFFECT_FLAG_UNCOPYABLE				This effect cannot be copied
+EFFECT_FLAG_OATH					This effect is an oath restriction; negated activations do not apply it, but negated effects do.
+EFFECT_FLAG_SPSUM_PARAM				This effect sets Special Summon position/zone parameters through TargetRange
+EFFECT_FLAG_REPEAT					This effect must be recalculated after field state changes; only for continuous effects
+EFFECT_FLAG_NO_TURN_RESET			This effect's usage counter does not reset at the end of the turn
+EFFECT_FLAG_EVENT_PLAYER			This effect is treated as an action performed by a player
+EFFECT_FLAG_OWNER_RELATE			This effect expires when its owner becomes invalid
+EFFECT_FLAG_CLIENT_HINT				This effect displays a client hint when it is applied
+EFFECT_FLAG_CONTINUOUS_TARGET		This effect establishes a continuous target relationship with another card
+EFFECT_FLAG_LIMIT_ZONE				This Spell/Trap can only be activated in certain zones
+EFFECT_FLAG_ACTIVATE_CONDITION		Checks a Trigger Effect's condition when it is about to activate
+EFFECT_FLAG_IMMEDIATELY_APPLY		This effect applies when activated rather than during resolution; mostly used by continuous effects
+EFFECT_FLAG_COIN					Marks this effect as involving a coin toss
+EFFECT_FLAG_DICE					Marks this effect as involving a die roll
+EFFECT_FLAG_FUSION_SUMMON			Marks this effect as involving a Fusion Summon
+EFFECT_FLAG2_REPEAT_UPDATE			Recalculates repeated ATK/DEF updates after final stat calculation
+EFFECT_FLAG2_COF					This Normal Spell can be activated outside the Main Phase
+EFFECT_FLAG2_WICKED					Uses the Wicked Avatar/Dreadroot final ATK/DEF calculation timing
+EFFECT_FLAG2_OPTION					Uses the optional final ATK/DEF calculation lane
+!CATEGORY
+CATEGORY_DESTROY				Destruction effect
+CATEGORY_RELEASE				Tribute effect
+CATEGORY_REMOVE					Banish effect
+CATEGORY_TOHAND					Return/add to hand effect
+CATEGORY_TODECK					Return to Deck effect
+CATEGORY_TOGRAVE				Send to Graveyard effect
+CATEGORY_DECKDES				Send from Deck to Graveyard effect
+CATEGORY_HANDES					Discard from hand effect
+CATEGORY_SUMMON					Effect that includes a Normal Summon
+CATEGORY_SPECIAL_SUMMON			Effect that includes a Special Summon
+CATEGORY_TOKEN					Effect that includes Tokens
+CATEGORY_GRAVE_ACTION			Effect that includes Graveyard interaction
+CATEGORY_POSITION				Battle position change effect
+CATEGORY_CONTROL				Control change effect
+CATEGORY_DISABLE				Effect negation effect
+CATEGORY_DISABLE_SUMMON			Summon negation effect
+CATEGORY_DRAW					Draw effect
+CATEGORY_SEARCH					Deck search effect
+CATEGORY_EQUIP					Equip effect
+CATEGORY_DAMAGE					Damage effect
+CATEGORY_RECOVER				LP recovery effect
+CATEGORY_ATKCHANGE				ATK change effect
+CATEGORY_DEFCHANGE				DEF change effect
+CATEGORY_COUNTER				Counter effect
+CATEGORY_COIN					Coin toss effect
+CATEGORY_DICE					Dice roll effect
+CATEGORY_LEAVE_GRAVE			Effect involving the Graveyard
+CATEGORY_LVCHANGE				Level change effect
+CATEGORY_NEGATE					Activation negation effect
+CATEGORY_ANNOUNCE				Effect that declares a card name on activation
+CATEGORY_FUSION_SUMMON			Fusion Summon effect
+CATEGORY_TOEXTRA				Return to Extra Deck effect
+!TIMING
+TIMING_DRAW_PHASE				Draw Phase timing
+TIMING_STANDBY_PHASE			Standby Phase timing
+TIMING_MAIN_END					Main Phase end timing
+TIMING_BATTLE_START				Battle Phase start timing
+TIMING_BATTLE_END				Battle Phase end timing
+TIMING_END_PHASE				End Phase timing
+TIMING_SUMMON					Normal Summon timing
+TIMING_SPSUMMON					Special Summon timing
+TIMING_FLIPSUMMON				Flip Summon timing
+TIMING_MSET						Monster Set timing
+TIMING_SSET						Spell/Trap Set timing
+TIMING_POS_CHANGE				Battle position change timing
+TIMING_ATTACK					Attack declaration timing
+TIMING_DAMAGE_STEP				Damage Step timing
+TIMING_DAMAGE_CAL				Damage calculation timing
+TIMING_CHAIN_END				Chain end timing
+TIMING_DRAW						Draw timing, not the Draw Phase itself
+TIMING_DAMAGE					Damage timing
+TIMING_RECOVER					LP recovery timing
+TIMING_DESTROY					Destruction timing
+TIMING_REMOVE					Banish timing
+TIMING_TOHAND					Add to hand timing, such as search or recovery
+TIMING_TODECK					Return to Deck timing
+TIMING_TOGRAVE					Send to Graveyard timing
+TIMING_BATTLE_PHASE				Battle Phase timing
+TIMING_EQUIP					Equip timing
+TIMING_BATTLE_STEP_END			Battle Step end timing
+TIMING_BATTLED					After damage calculation timing
+!LOCATIONS
+LOCATION_DECK	  				Deck
+LOCATION_HAND	  				Hand
+LOCATION_MZONE	  				Monster Zone
+LOCATION_SZONE	  				Spell & Trap Zone, including Field Zone
+LOCATION_GRAVE	  				Graveyard
+LOCATION_REMOVED  				Banished zone
+LOCATION_EXTRA	  				Extra Deck
+LOCATION_OVERLAY  				Xyz Material
+LOCATION_ONFIELD  				Field, LOCATION_MZONE + LOCATION_SZONE
+LOCATION_FZONE  				Field Zone
+LOCATION_PZONE  				Pendulum Zone
+!TYPES
+TYPE_MONSTER		Monster Card
+TYPE_SPELL			Spell Card
+TYPE_TRAP			Trap Card
+TYPE_NORMAL			Normal Monster
+TYPE_EFFECT			Effect
+TYPE_FUSION			Fusion
+TYPE_RITUAL			Ritual
+TYPE_TRAPMONSTER	Trap Monster
+TYPE_SPIRIT			Spirit
+TYPE_UNION			Union
+TYPE_DUAL			Gemini
+TYPE_TUNER			Tuner
+TYPE_SYNCHRO		Synchro
+TYPE_TOKEN			Token
+TYPE_QUICKPLAY		Quick-Play
+TYPE_CONTINUOUS		Continuous
+TYPE_EQUIP			Equip
+TYPE_FIELD			Field
+TYPE_COUNTER		Counter
+TYPE_FLIP			Flip
+TYPE_TOON			Toon
+TYPE_XYZ			Xyz
+TYPE_PENDULUM		Pendulum
+TYPE_SPSUMMON		Special Summon
+TYPE_LINK			Link
+!ATTRIBUTES
+ATTRIBUTE_EARTH		Earth
+ATTRIBUTE_WATER		Water
+ATTRIBUTE_FIRE		Fire
+ATTRIBUTE_WIND		Wind
+ATTRIBUTE_LIGHT		Light
+ATTRIBUTE_DARK		Dark
+ATTRIBUTE_DIVINE	Divine
+!RACES
+RACE_ALL			All races
+RACE_WARRIOR		Warrior
+RACE_SPELLCASTER	Spellcaster
+RACE_FAIRY			Fairy
+RACE_FIEND			Fiend
+RACE_ZOMBIE			Zombie
+RACE_MACHINE		Machine
+RACE_AQUA			Aqua
+RACE_PYRO			Pyro
+RACE_ROCK			Rock
+RACE_WINDBEAST		Winged Beast
+RACE_PLANT			Plant
+RACE_INSECT			Insect
+RACE_THUNDER		Thunder
+RACE_DRAGON			Dragon
+RACE_BEAST			Beast
+RACE_BEASTWARRIOR	Beast-Warrior
+RACE_DINOSAUR		Dinosaur
+RACE_FISH			Fish
+RACE_SEASERPENT		Sea Serpent
+RACE_REPTILE		Reptile
+RACE_PSYCHO			Psychic
+RACE_DIVINE			Divine-Beast
+RACE_CREATORGOD		Creator God
+RACE_WYRM			Wyrm
+RACE_CYBERSE		Cyberse
